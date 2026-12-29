@@ -1,0 +1,8 @@
+global:
+  scrape_interval: 15s          # Thu thap chi so moi 15s de phan anh node tat trong <= 1 phut (NFR-04)
+
+scrape_configs:
+  - job_name: keycloak
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["keycloak-1:9000", "keycloak-2:9000"]
