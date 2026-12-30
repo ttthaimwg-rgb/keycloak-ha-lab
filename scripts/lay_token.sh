@@ -63,4 +63,5 @@ elif [ "$MOD" -eq 3 ]; then
   PAYLOAD="${PAYLOAD}="
 fi
 
-printf '%s' "$PAYLOAD" | base64 -d 2>/dev/null | tr -d '\r\n' | sed -n 's/.*"groups"[[:space:]]*:[[:space:]]*\(\[[^]]*\]\).*/"groups":\1/p'
+GROUPS_CLAIM=$(printf '%s' "$PAYLOAD" | base64 -d 2>/dev/null | tr -d '\r\n' | sed -n 's/.*"groups"[[:space:]]*:[[:space:]]*\(\[[^]]*\]\).*/"groups":\1/p')
+printf '%s\n' "$GROUPS_CLAIM"

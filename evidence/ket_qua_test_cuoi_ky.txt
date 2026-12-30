@@ -1,6 +1,6 @@
 ============================================================
 BAO CAO KIEM THU TU DONG CUOI KY - KEYCLOAK HA LAB
-Thoi gian bat dau: 2026-12-30 02:26:08
+Thoi gian bat dau: 2026-12-30 15:03:00
 Dich vu chinh    : https://sso.lab.local
 Docker network   : keycloak-ha-lab_keycloak-net
 ============================================================
@@ -15,28 +15,28 @@ Docker network   : keycloak-ha-lab_keycloak-net
 
 --- [2] KIEM THU FR-03 & NFR-04: FAILOVER & PROMETHEUS <= 60S ---
 [PASS] FR-03.0: Prometheus truoc failover bao sum(up{job="keycloak"}) = 2
-[INFO] Moc T0 = 2026-12-30 02:26:14 (epoch=1798572374) - Dang dung keycloak-1...
-[PASS] FR-03.1: Da dung container keycloak-1 tai 2026-12-30 02:26:14
+[INFO] Moc T0 = 2026-12-30 15:03:05 (epoch=1798617785) - Dang dung keycloak-1...
+[PASS] FR-03.1: Da dung container keycloak-1 tai 2026-12-30 15:03:05
 [PASS] FR-03.2 (node2 failover): sv001 HTTP 200, groups=["/sinh_vien"]
 [PASS] FR-03.3 (node2 failover): cb001 HTTP 200, groups=["/can_bo"]
 [PASS] FR-03.4 (node2 failover): hv001 HTTP 200, groups=["/hoc_vien"]
-[PASS] NFR-04: Prometheus giam xuong sum(up{job="keycloak"})=1 sau 24s (<= 60s)
+[PASS] NFR-04: Prometheus giam xuong sum(up{job="keycloak"})=1 sau 20s (<= 60s)
 [INFO] Dang bat lai keycloak-1...
 [PASS] FR-03.5: Da khoi dong lai keycloak-1
 [PASS] FR-03.6: Prometheus phuc hoi sum(up{job="keycloak"}) = 2
 
 --- [3] KIEM THU FR-07: BACKUP & RESTORE DOC LAP ---
-[INFO] Bat dau sao luu database 'keycloak' luc 20261230_022700...
+[INFO] Bat dau sao luu database 'keycloak' luc 20261230_150347...
 [OK] Sao luu thanh cong!
-     - Thoi diem  : 20261230_022700
-     - Duong dan  : backups/keycloak_20261230_022700.dump
-     - Dung luong : 206K
+     - Thoi diem  : 20261230_150347
+     - Duong dan  : backups/keycloak_20261230_150347.dump
+     - Dung luong : 207K
      - Keycloak   : 26.0.8
 [PASS] FR-07.1: Chay scripts/backup.sh thanh cong
-[PASS] FR-07.2: Tep backup moi backups/keycloak_20261230_022700.dump co dung luong 210874 bytes (> 0)
+[PASS] FR-07.2: Tep backup moi backups/keycloak_20261230_150347.dump co dung luong 211809 bytes (> 0)
 [PASS] FR-07.3: Tao DB trong 'keycloak_restore' thanh cong
 [PASS] FR-07.4: Xac nhan DB 'keycloak_restore' co 0 bang ban dau
-[PASS] FR-07.5: Nap tep backups/keycloak_20261230_022700.dump vao 'keycloak_restore' bang pg_restore --no-owner thanh cong
+[PASS] FR-07.5: Nap tep backups/keycloak_20261230_150347.dump vao 'keycloak_restore' bang pg_restore --no-owner thanh cong
 [PASS] FR-07.6: So bang sau khi restore = 87 (>= 80)
 [PASS] FR-07.7: Xac nhan du 6/6 tai khoan mau trong 'keycloak_restore'
 [PASS] FR-07.8: Dat ssl_required='NONE' chi tren DB tam 'keycloak_restore'
@@ -48,5 +48,5 @@ Docker network   : keycloak-ha-lab_keycloak-net
 
 ============================================================
 TONG KET: PASS=27 | FAIL=0
-Thoi gian ket thuc: 2026-12-30 02:27:32
+Thoi gian ket thuc: 2026-12-30 15:04:17
 ============================================================

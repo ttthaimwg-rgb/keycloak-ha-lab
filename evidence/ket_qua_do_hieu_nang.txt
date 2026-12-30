@@ -1,0 +1,56 @@
+============================================================
+BAO CAO DO HIEU NANG THUC NGHIEM - KEYCLOAK HA LAB
+Thoi gian thuc hien: 2026-12-30 03:23:55
+Endpoint kiem thu  : https://sso.lab.local/realms/truong-lab/protocol/openid-connect/token
+============================================================
+
+--- [1] DO TRE CAP PHAT JWT TOKEN: BINH THUONG (2 NODE) ---
+  Lan 1 (sv001): HTTP 200, 112.35 ms
+  Lan 2 (cb001): HTTP 200, 1725.99 ms
+  Lan 3 (hv001): HTTP 200, 119.71 ms
+  Lan 4 (sv002): HTTP 200, 153.42 ms
+  Lan 5 (cb002): HTTP 200, 118.45 ms
+  Lan 6 (hv002): HTTP 200, 144.44 ms
+  Lan 7 (sv001): HTTP 200, 92.15 ms
+  Lan 8 (cb001): HTTP 200, 117.22 ms
+  Lan 9 (hv001): HTTP 200, 90.62 ms
+  Lan 10 (sv001): HTTP 200, 180.51 ms
+  => Tong ket Binh thuong (2 node): OK=10/10, FAIL=0/10 | min=90.62 ms | avg=285.49 ms | p95=1725.99 ms | max=1725.99 ms
+
+--- [2] DO TRE FAILOVER & PHAT HIEN PROMETHEUS (STOP keycloak-1) ---
+Da dung keycloak-1 luc 2026-12-30 03:24:02
+  Yeu cau dau tien ngay sau stop (cb001): HTTP 200, 95.29 ms
+  Lan 1 (sv001): HTTP 200, 3096.17 ms
+  Lan 2 (cb001): HTTP 200, 105.69 ms
+  Lan 3 (hv001): HTTP 200, 92.00 ms
+  Lan 4 (sv002): HTTP 200, 103.37 ms
+  Lan 5 (cb002): HTTP 200, 100.42 ms
+  Lan 6 (hv002): HTTP 200, 110.77 ms
+  Lan 7 (sv001): HTTP 200, 92.79 ms
+  Lan 8 (cb001): HTTP 200, 85.00 ms
+  Lan 9 (hv001): HTTP 200, 88.71 ms
+  Lan 10 (sv001): HTTP 200, 91.69 ms
+  => Tong ket Failover (1 node keycloak-2): OK=10/10, FAIL=0/10 | min=85.00 ms | avg=396.66 ms | p95=3096.17 ms | max=3096.17 ms
+  Prometheus sum(up{job="keycloak"}) = 1 sau 21s (nguong NFR-04 <= 60s)
+
+--- [3] DO TRE SAU KHI PHUC HOI (START keycloak-1) ---
+Da phuc hoi 2 node (Prometheus sum(up)=2)
+  Lan 1 (sv001): HTTP 200, 85.08 ms
+  Lan 2 (cb001): HTTP 200, 1524.61 ms
+  Lan 3 (hv001): HTTP 200, 106.02 ms
+  Lan 4 (sv002): HTTP 200, 177.22 ms
+  Lan 5 (cb002): HTTP 200, 80.67 ms
+  Lan 6 (hv002): HTTP 200, 141.56 ms
+  Lan 7 (sv001): HTTP 200, 80.41 ms
+  Lan 8 (cb001): HTTP 200, 108.13 ms
+  Lan 9 (hv001): HTTP 200, 81.45 ms
+  Lan 10 (sv001): HTTP 200, 159.06 ms
+  => Tong ket Sau phuc hoi (2 node): OK=10/10, FAIL=0/10 | min=80.41 ms | avg=254.42 ms | p95=1524.61 ms | max=1524.61 ms
+
+--- [4] THOI GIAN SAO LUU (pg_dump) & PHUC HOI (pg_restore 87 bang) ---
+  Backup (backups/keycloak_20261230_032453.dump): 213477 bytes, thoi gian = 933 ms
+  Restore vao DB trong keycloak_restore: 87 bang, thoi gian = 1569 ms
+
+============================================================
+HOAN TAT DO HIEU NANG: 2026-12-30 03:24:57
+============================================================
